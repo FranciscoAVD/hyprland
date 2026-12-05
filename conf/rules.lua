@@ -37,6 +37,18 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- vicshell: blur behind its bar, notifications and their popups, so
+-- translucent backgrounds (Appearance > Background opacity) stay readable.
+-- ignore_alpha = 0 skips fully transparent pixels, like the empty part of
+-- the notifications' full-height window.
+hl.layer_rule({
+    name  = "blur-vicshell",
+    match = { namespace = "^vicshell-(bar|notifications)$" },
+    blur        = true,
+    blur_popups = true,
+    ignore_alpha = 0,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
