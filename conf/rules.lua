@@ -1,0 +1,65 @@
+--------------------------------
+---- WINDOWS AND WORKSPACES ----
+--------------------------------
+
+local workspaces = require("conf.programs").workspaces
+
+-- Persistent workspaces
+for i = 1, workspaces do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end
+
+-- See https://wiki.hypr.land/configuring/core/rules/
+
+-- Example window rules that are useful
+
+local suppressMaximizeRule = hl.window_rule({
+    -- Ignore maximize requests from all apps. You'll probably like this.
+    name  = "suppress-maximize-events",
+    match = { class = ".*" },
+
+    suppress_event = "maximize",
+})
+-- suppressMaximizeRule:set_enabled(false)
+
+hl.window_rule({
+    -- Fix some dragging issues with XWayland
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+
+    no_focus = true,
+})
+
+-- Layer rules also return a handle.
+-- local overlayLayerRule = hl.layer_rule({
+--     name  = "no-anim-overlay",
+--     match = { namespace = "^my-overlay$" },
+--     no_anim = true,
+-- })
+-- overlayLayerRule:set_enabled(false)
+
+-- Hyprland-run windowrule
+hl.window_rule({
+    name  = "move-hyprland-run",
+    match = { class = "hyprland-run" },
+
+    move  = "20 monitor_h-120",
+    float = true,
+})
+
+
+-- vicshell settings window (Quickshell FloatingWindow): always float, centred
+hl.window_rule({
+    name  = "float-vicshell-settings",
+    match = { class = "^org\\.quickshell$", title = "^vicshell settings$" },
+
+    float  = true,
+    center = true,
+})
