@@ -43,11 +43,15 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 -- vicshell theme / font cycling
 hl.bind(mainMod .. " + bracketright",         hl.dsp.exec_cmd("qs ipc -c vicshell call theme cyclePalette"))
 hl.bind(mainMod .. " + bracketleft",          hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevPalette"))
-hl.bind(mainMod .. " + SHIFT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
-hl.bind(mainMod .. " + SHIFT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevFont"))
+hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
+hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevFont"))
 
 -- vicshell settings window
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
+
+-- Restart vicshell: a fresh process, unlike the live reload on file changes
+-- (which can miss newly added QML files)
+hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("qs kill -c vicshell; qs -c vicshell -d"))
 
 -- vicshell test notifications, one per urgency: low, normal, critical
 local notifyTest = "~/.config/vicshell/scripts/test-notification.sh"
