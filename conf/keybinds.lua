@@ -49,6 +49,12 @@ hl.bind(mainMod .. " + SHIFT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshel
 -- vicshell settings window
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
 
+-- vicshell test notifications, one per urgency: low, normal, critical
+local notifyTest = "~/.config/vicshell/scripts/test-notification.sh"
+hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd(notifyTest .. " low"))
+hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd(notifyTest .. " normal"))
+hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd(notifyTest .. " critical"))
+
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
