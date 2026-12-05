@@ -13,4 +13,5 @@ require("conf.misc")           -- misc + layer options
 require("conf.input")          -- keyboard, mouse, touchpad, gestures, devices
 require("conf.keybinds")       -- all key and mouse bindings
 require("conf.rules")          -- window, layer and workspace rules
+require("conf.float-alone")    -- a window alone on its workspace floats
 require("conf.autostart")      -- programs launched on startup
