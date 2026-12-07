@@ -49,7 +49,7 @@ hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell 
 hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevFont"))
 
 -- vicshell settings window
-hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
 
 -- Restart vicshell: a fresh process, unlike the live reload on file changes
 -- (which can miss newly added QML files)
