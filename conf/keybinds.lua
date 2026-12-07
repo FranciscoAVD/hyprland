@@ -48,6 +48,10 @@ hl.bind(mainMod .. " + bracketleft",          hl.dsp.exec_cmd("qs ipc -c vicshel
 hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
 hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevFont"))
 
+-- vicshell notifications: the notification center, and do not disturb
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
+hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
+
 -- vicshell settings window
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
 
