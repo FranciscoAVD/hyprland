@@ -67,10 +67,11 @@ hl.window_rule({
 })
 
 
--- vicshell settings window (Quickshell FloatingWindow): always float, centred
+-- vicshell settings and palette editor windows (Quickshell FloatingWindows):
+-- always float, centred
 hl.window_rule({
     name  = "float-vicshell-settings",
-    match = { class = "^org\\.quickshell$", title = "^vicshell settings$" },
+    match = { class = "^org\\.quickshell$", title = "^vicshell (settings|palettes)$" },
 
     float  = true,
     center = true,
