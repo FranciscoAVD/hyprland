@@ -14,7 +14,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))  -- toggles; keeps the bar and gaps
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))  -- toggles
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -51,6 +51,9 @@ hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell 
 -- vicshell notifications: the notification center, and do not disturb
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
+
+-- vicshell clipboard history
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -c vicshell call clipboard toggle"))
 
 -- vicshell settings window
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
