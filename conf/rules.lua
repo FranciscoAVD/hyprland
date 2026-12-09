@@ -49,6 +49,14 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
+-- vicshell's capture picker shows a frozen frame of the screen: no
+-- animation, so it lines up with the real screen instantly.
+hl.layer_rule({
+    name    = "no-anim-vicshell-capture",
+    match   = { namespace = "^vicshell-capture$" },
+    no_anim = true,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",

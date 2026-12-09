@@ -52,6 +52,13 @@ hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell 
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
 
+-- vicshell screen capture: Super+S (or Print) picks what to shoot,
+-- Shift+Print shoots the focused screen, Super+Print records (again to stop)
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screenshot"))
+hl.bind("Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screenshot"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screen"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture record"))
+
 -- vicshell clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -c vicshell call clipboard toggle"))
 
