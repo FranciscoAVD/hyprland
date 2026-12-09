@@ -2,6 +2,19 @@
 ---- LOOK AND FEEL ----
 -----------------------
 
+-- Window corner radius: vicshell's Corners setting (Appearance), read from
+-- its settings.json so the bar, popups and windows share one value.
+-- vicshell reloads this config when the setting changes. 8 (vicshell's
+-- default) if the file or the value is missing.
+local function vicshell_corner_radius()
+    local state = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+    local file = io.open(state .. "/vicshell/settings.json")
+    if not file then return nil end
+    local text = file:read("a")
+    file:close()
+    return tonumber(text:match('"cornerRadius"%s*:%s*(%d+)'))
+end
+
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
@@ -25,7 +38,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 8,
+        rounding       = vicshell_corner_radius() or 8,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
