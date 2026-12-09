@@ -6,7 +6,7 @@
 return {
     terminal    = "kitty",
     fileManager = "dolphin",
-    menu        = "hyprlauncher",
+    menu        = "qs ipc -c vicshell call launcher toggle",  -- vicshell's launcher
     browser     = "firefox",
     workspaces  = 6,
 }

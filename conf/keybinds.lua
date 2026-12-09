@@ -13,11 +13,11 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))  -- toggles; keeps the bar and gaps
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))  -- toggles
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -56,7 +56,7 @@ hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifi
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -c vicshell call clipboard toggle"))
 
 -- vicshell settings window
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
+hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
 
 -- Restart vicshell: a fresh process, unlike the live reload on file changes
 -- (which can miss newly added QML files)
