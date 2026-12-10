@@ -48,6 +48,9 @@ hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell 
 hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevGenre"))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
 
+-- vicshell widget launcher: search the bar's widgets and open one
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc -c vicshell call widgets toggle"))
+
 -- vicshell notifications: the notification center, and do not disturb
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
