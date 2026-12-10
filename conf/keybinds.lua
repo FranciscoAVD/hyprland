@@ -19,7 +19,6 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))  --
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))  -- toggles
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Move focus with mainMod + arrow keys
@@ -51,6 +50,9 @@ hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell 
 -- vicshell notifications: the notification center, and do not disturb
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
+
+-- vicshell passwords (pass)
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc -c vicshell call pass toggle"))
 
 -- vicshell screen capture: Super+S (or Print) picks what to shoot,
 -- Shift+Print shoots the focused screen, Super+Print records (again to stop)
