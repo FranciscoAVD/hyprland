@@ -79,7 +79,7 @@ hl.window_rule({
 -- always float, centred
 hl.window_rule({
     name  = "float-vicshell-settings",
-    match = { class = "^org\\.quickshell$", title = "^vicshell (settings|palettes)$" },
+    match = { class = "^org\\.quickshell$", title = "^vicshell (settings|palettes|new palette)$" },
 
     float  = true,
     center = true,
