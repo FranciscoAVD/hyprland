@@ -41,11 +41,12 @@ hl.bind(mainMod .. " + SHIFT + " .. workspaces,     hl.dsp.window.move({ workspa
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
--- vicshell theme / font cycling
+-- vicshell: themes within the genre, genres, fonts
 hl.bind(mainMod .. " + bracketright",         hl.dsp.exec_cmd("qs ipc -c vicshell call theme cyclePalette"))
 hl.bind(mainMod .. " + bracketleft",          hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevPalette"))
-hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
-hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevFont"))
+hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleGenre"))
+hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevGenre"))
+hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
 
 -- vicshell notifications: the notification center, and do not disturb
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
