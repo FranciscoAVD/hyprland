@@ -42,41 +42,41 @@ hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -- vicshell: themes within the genre, genres, fonts
-hl.bind(mainMod .. " + bracketright",         hl.dsp.exec_cmd("qs ipc -c vicshell call theme cyclePalette"))
-hl.bind(mainMod .. " + bracketleft",          hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevPalette"))
-hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleGenre"))
-hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -c vicshell call theme prevGenre"))
-hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs ipc -c vicshell call theme cycleFont"))
+hl.bind(mainMod .. " + bracketright",         hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme cyclePalette"))
+hl.bind(mainMod .. " + bracketleft",          hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme prevPalette"))
+hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme cycleGenre"))
+hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme prevGenre"))
+hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme cycleFont"))
 
 -- vicshell widget launcher: search the bar's widgets and open one
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc -c vicshell call widgets toggle"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call widgets toggle"))
 
 -- vicshell notifications: the notification center, and do not disturb
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggle"))
-hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -c vicshell call notifications toggleDnd"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call notifications toggle"))
+hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call notifications toggleDnd"))
 
 -- vicshell passwords (pass)
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc -c vicshell call pass toggle"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call pass toggle"))
 
 -- vicshell screen capture: Super+S (or Print) picks what to shoot,
 -- Shift+Print shoots the focused screen, Super+Print records (again to stop)
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screenshot"))
-hl.bind("Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screenshot"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture screen"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs ipc -c vicshell call capture record"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screenshot"))
+hl.bind("Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screenshot"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screen"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture record"))
 
 -- vicshell clipboard history
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -c vicshell call clipboard toggle"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call clipboard toggle"))
 
 -- vicshell settings window
-hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -c vicshell call settings toggle"))
+hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call settings toggle"))
 
 -- Restart vicshell: a fresh process, unlike the live reload on file changes
 -- (which can miss newly added QML files)
-hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("qs kill -c vicshell; qs -c vicshell -d"))
+hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("qs kill -p /usr/local/share/vicshell; qs -p /usr/local/share/vicshell -d"))
 
 -- vicshell test notifications, one per urgency: low, normal, critical
-local notifyTest = "~/.config/vicshell/scripts/test-notification.sh"
+local notifyTest = "/usr/local/share/vicshell/scripts/test-notification.sh"
 hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd(notifyTest .. " low"))
 hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd(notifyTest .. " normal"))
 hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd(notifyTest .. " critical"))
