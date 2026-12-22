@@ -68,6 +68,9 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicsh
 -- vicshell clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call clipboard toggle"))
 
+-- vicshell lock screen
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call lock lock"))
+
 -- vicshell settings window
 hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call settings toggle"))
 
