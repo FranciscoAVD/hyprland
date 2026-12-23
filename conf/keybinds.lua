@@ -71,6 +71,9 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell 
 -- vicshell lock screen
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call lock lock"))
 
+-- vicshell power menu
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call power toggle"))
+
 -- vicshell settings window
 hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call settings toggle"))
 
