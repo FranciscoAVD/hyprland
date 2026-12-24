@@ -49,7 +49,7 @@ hl.bind(mainMod .. " + ALT + bracketleft",  hl.dsp.exec_cmd("qs ipc -p /usr/loca
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call theme cycleFont"))
 
 -- vicshell widget launcher: search the bar's widgets and open one
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call widgets toggle"))
+hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call widgets toggle"))
 
 -- vicshell notifications: the notification center, and do not disturb
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call notifications toggle"))
@@ -60,7 +60,6 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell 
 
 -- vicshell screen capture: Super+S (or Print) picks what to shoot,
 -- Shift+Print shoots the focused screen, Super+Print records (again to stop)
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screenshot"))
 hl.bind("Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screenshot"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screen"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture record"))
@@ -75,7 +74,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell 
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call power toggle"))
 
 -- vicshell settings window
-hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call settings toggle"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call settings toggle"))
 
 -- Restart vicshell: a fresh process, unlike the live reload on file changes
 -- (which can miss newly added QML files)
