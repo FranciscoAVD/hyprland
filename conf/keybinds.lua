@@ -58,7 +58,7 @@ hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vic
 -- vicshell passwords (pass)
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call pass toggle"))
 
--- vicshell screen capture: Super+S (or Print) picks what to shoot,
+-- vicshell screen capture: Print picks what to shoot,
 -- Shift+Print shoots the focused screen, Super+Print records (again to stop)
 hl.bind("Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screenshot"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs ipc -p /usr/local/share/vicshell call capture screen"))
